@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sam Woelders | Portfolio</title>
+<meta name="description" content="Sam Woelders, mechanical engineering (mechatronics) student at UBC. Projects, experience and what I've been up to lately.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, hands-on, a builder's notebook. IDEA: an engineering datasheet for a person.
+   PICTURE: headshot beside a photo of the robotic hand.
+   COLOUR+TYPE: near-black and grey fields, white ground, slight blue highlights; SF Pro / Inter, tight bold headings.
+   LAYOUT: charcoal hero band, "lately" strip, featured project, grids, timeline, footer. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1012);--ink:light-dark(#111214,#ececed);--soft:light-dark(#5a5d63,#a2a5ab);--zone:light-dark(#f1f2f3,#1a1b1e);--line:light-dark(#dcdee1,#2d2f33);--blue:#16171a;--grey:#2b2d31;--blueInk:light-dark(#2563eb,#7aa7ff);--acc:#3b82f6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:700;letter-spacing:-.025em;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,"Segoe UI",sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:28px}h3{font-size:21px;line-height:1.2}
+a{color:var(--blueInk)}a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.ph{position:relative;border-radius:14px;background:repeating-linear-gradient(135deg,var(--zone) 0 14px,transparent 14px 28px),var(--bg);border:2px dashed var(--line);display:grid;place-items:center;text-align:center;color:var(--soft);font-size:14px;padding:16px}
+.ph::before{content:"Photo: " attr(data-label)}
+.ph.pic{border:0;padding:0;background:var(--zone);width:100%;height:auto;object-fit:cover;display:block}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--zone);color:var(--blueInk)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<style>
+nav{position:sticky;top:0;z-index:10;background:#333539;color:#fff;border-bottom:1px solid rgba(255,255,255,.15)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12px max(5vw,16px)}
+nav .logo{font:700 20px -apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,"Segoe UI",sans-serif;color:#fff;text-decoration:none;margin-right:auto}
+nav .links{display:flex;flex-wrap:wrap;gap:2px 18px}
+nav .links a{color:#d4d7dc;text-decoration:none;font-weight:500;font-size:15px;padding:8px 0}
+nav .links a:hover{color:#fff;text-decoration:underline;text-underline-offset:5px}
+</style>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top">Sam Woelders</a>
+    <div class="links">
+      <a href="#solar">UBC Solar</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#volunteering">Volunteering</a><a href="#awards">Awards</a><a href="#beyond">About me</a><a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<style>
+.hero{background:light-dark(#eff0f2,#1c1d20);color:var(--ink);padding-top:clamp(32px,5vw,72px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(46px,7vw,88px);letter-spacing:-.035em}
+.hero .role{font:600 clamp(19px,2vw,24px)/1.3 -apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,"Segoe UI",sans-serif;color:var(--soft);margin:14px 0 18px}
+.hero p{max-width:60ch;color:var(--ink);font-size:17px;margin:0 0 14px}.hero .btns{margin-top:26px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:10px;font-weight:600;text-decoration:none;border:2px solid var(--ink);color:var(--ink)}
+.btn.main{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn:hover{transform:translateY(-1px)}
+.facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:28px;font-size:14px;color:var(--soft)}
+.facts b{display:block;font:700 22px -apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,"Segoe UI",sans-serif;color:var(--ink)}
+.art{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:end}
+.art .ph{aspect-ratio:2/3}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}}
+</style>
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Sam Woelders</h1>
+      <div class="role">Mechanical &amp; Mechatronics Engineering @ <a href="https://www.ubc.ca" target="_blank" rel="noopener">UBC</a></div>
+      <p>For as long as I can remember I’ve had a dream to use the gifts I have to make a difference in the world.</p>
+      <p>I’m currently interested in biomedical devices, clean energy, robotics or anything with mechanical design.</p>
+      <div class="btns">
+        <a class="btn main" href="#projects">See my work</a>
+        <a class="btn" href="files/Sam_Woelders_Resume.pdf" target="_blank" rel="noopener">Download resume</a>
+      </div>
+      <div class="facts">
+        <div><b>91%</b>GPA</div>
+        <div><b>Top 5%</b>Trek Excellence Scholar</div>
+        <div><b>May 2027</b>Co-op availability</div>
+      </div>
+    </div>
+    <div class="art">
+      <img class="ph pic" src="images/headshot.jpg" alt="Sam Woelders" style="object-position:100% 30%">
+      <img class="ph pic" src="images/robotic-hand.jpg" alt="The 3D-printed robotic hand I built" style="object-position:50% 40%">
+    </div>
+  </div>
+</header>
+
+<!-- ============ LATELY ============ -->
+<style>
+.lately{background:var(--bg)}
+.feed{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.item{display:flex;flex-direction:column;gap:8px;background:var(--bg);border-radius:14px;padding:20px;text-decoration:none;color:var(--ink);border:1px solid var(--line);transition:border-color .2s,transform .2s}
+.item:hover{border-color:var(--blueInk);transform:translateY(-2px)}
+.item .when{font-size:13px;color:var(--soft)}
+.item p{margin:0;color:var(--soft);font-size:15px}
+.item .more{margin-top:auto;font-weight:600;color:var(--blueInk);font-size:15px}
+.item.first{border:2px solid var(--acc)}
+.item{position:relative}.item .more{padding-right:56px}.licon{position:absolute;right:18px;bottom:16px;width:40px;height:40px}
+</style>
+<section class="band lately" id="lately">
+  <div class="wrap">
+    <h2>Recent updates</h2>
+    <div class="feed">
+      <a class="item first" href="#hand">
+        <span class="tag" style="align-self:flex-start">Project</span><h3>Webcam-controlled robotic hand</h3>
+        <span class="when">August 2026</span>
+        <p>Five fingers, tendon-driven, mirroring my hand in real time through computer vision.</p>
+        <span class="more">Read the build →</span>
+      <svg class="licon" width="40" height="40" viewBox="0 0 40 40" role="img" aria-label="Robotic hand icon"><rect width="40" height="40" rx="8" fill="#333539"/><g fill="#fff"><rect x="11.5" y="8" width="3.6" height="5" rx="1.6"/><rect x="11.5" y="13.8" width="3.6" height="5.4" rx="1.2"/><rect x="16" y="5.5" width="3.6" height="6" rx="1.6"/><rect x="16" y="12.3" width="3.6" height="6.9" rx="1.2"/><rect x="20.5" y="6.5" width="3.6" height="5.6" rx="1.6"/><rect x="20.5" y="12.9" width="3.6" height="6.3" rx="1.2"/><rect x="25" y="10" width="3.4" height="4.6" rx="1.6"/><rect x="25" y="15.4" width="3.4" height="4.8" rx="1.2"/><rect x="11.5" y="20" width="16.9" height="9" rx="3"/><rect x="7.2" y="18.6" width="3.4" height="8" rx="1.6" transform="rotate(-32 8.9 22.6)"/><rect x="14.5" y="29.6" width="10.9" height="5.4" rx="1.4"/></g></svg></a>
+      <a class="item" href="#awards">
+        <span class="tag" style="align-self:flex-start">Award</span><h3>Trek Excellence Scholarship</h3>
+        <span class="when">2026</span>
+        <p>Awarded to students in the top 5% of their year at UBC.</p>
+        <span class="more">All awards →</span>
+      <img class="licon" src="images/logo-ubc.png" alt="UBC logo" width="40" height="40" style="object-fit:contain;background:#fff;border-radius:8px;padding:3px;border:1px solid var(--line)"></a>
+      <a class="item" href="#solar">
+        <span class="tag" style="align-self:flex-start">Design team</span><h3>UBC Solar structures designer</h3>
+        <span class="when">Fall 2026</span>
+        <p>Building a solar-powered race car: manufacturing the carbon fibre chassis and designing the PCB enclosures.</p>
+        <span class="more">More on Solar →</span>
+      <img class="licon" src="images/logo-ubc-solar-icon.png" alt="" width="40" height="40" style="border-radius:8px"></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ UBC SOLAR ============ -->
+<style>
+.solar{background:var(--zone)}
+.solar .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.solar .pics{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.solar .pics .ph{aspect-ratio:4/5}.solar .pics .wide{grid-column:1/-1;aspect-ratio:16/9}
+.solar p{margin:0 0 14px;max-width:62ch}
+.solar ul{margin:0;padding-left:20px;max-width:62ch}.solar li{margin-bottom:8px}
+.carwrap{max-width:1240px;margin:clamp(28px,4vw,48px) auto 0}
+.carhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.carhead h3{font-size:21px}
+.carbtns{display:flex;gap:8px}.carbtns button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
+.carbtns button:hover{border-color:var(--blueInk)}.carbtns button:disabled{opacity:.35;cursor:default}
+.car{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:6px;scrollbar-width:thin}
+.car:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+.cs{flex:0 0 calc((100% - 28px)/3);min-width:0;margin:0;scroll-snap-align:start}.cs .ph{aspect-ratio:4/3}.cs figcaption{font-size:14px;color:var(--soft);margin-top:8px}
+@media(max-width:820px){.cs{flex-basis:calc((100% - 14px)/2)}}@media(max-width:520px){.cs{flex-basis:85%}}
+@media(max-width:820px){.solar .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band solar" id="solar">
+  <div class="wrap">
+    <div>
+      <h2 style="margin:16px 0 10px"><img src="images/logo-ubc-solar.png" alt="UBC Solar" style="height:clamp(64px,8vw,96px);width:auto;display:block"></h2>
+      <p style="font-weight:600">Structures designer</p>
+      <p>At UBC Solar we design, build and race solar-powered cars, competing in the Formula Sun Grand Prix and the American Solar Challenge. I'm a member of the Structures subteam.</p>
+      <p style="margin-bottom:8px">My responsibilities include:</p>
+      <ul>
+        <li>Manufacturing the carbon fibre composite chassis of our V4 race car, meeting team deadlines for the rolling chassis</li>
+        <li>Designing snap-fit enclosures for the Power and Signals team to integrate the car's PCBs, considering durability, thermal resistance and redundancy</li>
+        <li>Constructing jigs and testing manufactured components to validate our procedures</li>
+      </ul>
+      <p style="margin-top:14px">I also got to work on the wet layup of our V4 aeroshell, the largest carbon fibre project at UBC.</p>
+    </div>
+    <div class="pics">
+      <img class="ph pic wide" src="images/solar-layup.jpg" alt="Laying up carbon fibre on the solar car with the team" loading="lazy" style="object-position:30% 50%">
+      <img class="ph pic" src="images/solar-team-chassis.jpg" alt="UBC Solar team with the carbon fibre chassis" loading="lazy" style="object-position:60% 60%">
+      <img class="ph pic" src="images/solar-team-mold.jpg" alt="UBC Solar team with the car body mold" loading="lazy" style="object-position:48% 50%">
+    </div>
+  </div>
+  <div class="carwrap">
+    <div class="carhead"><h3>Photos of my work at Solar</h3><div class="carbtns"><button type="button" id="carp" aria-label="Previous photos">‹</button><button type="button" id="carn" aria-label="Next photos">›</button></div></div>
+    <div class="car" id="car" tabindex="0" aria-label="UBC Solar photo carousel">
+      <figure class="cs"><img class="ph pic" src="images/solar-layup-team.jpg" alt="Working on the wet-layup of the V4 aeroshell" loading="lazy"><figcaption>Working on the wet-layup of the V4 aeroshell</figcaption></figure>
+      <figure class="cs"><img class="ph pic" src="images/solar-tensile-test.jpg" alt="Shear testing a bonded sample" loading="lazy"><figcaption>Shear testing a bonded sample</figcaption></figure>
+      <figure class="cs"><img class="ph pic" src="images/solar-test-samples.jpg" alt="Bonded insert test samples" loading="lazy"><figcaption>Bonded insert test samples</figcaption></figure>
+      <figure class="cs"><img class="ph pic" src="images/solar-pullout-test.jpg" alt="A pull-out test panel I manufactured with 1 degree accuracy" loading="lazy"><figcaption>A pull-out test panel I manufactured with 1 degree accuracy</figcaption></figure>
+      <figure class="cs"><img class="ph pic" src="images/solar-bonding.jpg" alt="Bonding chassis panels with the team" loading="lazy"><figcaption>Bonding chassis panels with the team</figcaption></figure>
+      <figure class="cs"><img class="ph pic" src="images/solar-chassis-night.jpg" alt="Fitting the chassis into the aeroshell" loading="lazy"><figcaption>Fitting the chassis into the aeroshell</figcaption></figure>
+      <figure class="cs"><img class="ph pic" src="images/solar-body-tent.jpg" alt="The aeroshell" loading="lazy"><figcaption>The aeroshell</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURED PROJECT ============ -->
+<style>
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.feat .pics{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.feat .pics .ph{aspect-ratio:1}.feat .pics .tall{grid-row:span 2;aspect-ratio:auto;height:100%}.feat .pics .wide{grid-column:1/-1;aspect-ratio:16/9}
+.feat p{margin:0 0 14px;max-width:62ch}
+.specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:20px 0}
+.specs div{background:var(--bg);padding:12px 14px;font-size:14px;color:var(--soft)}
+.specs b{display:block;color:var(--ink);font:600 16px -apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,"Segoe UI",sans-serif}
+.lesson{border-left:4px solid var(--acc);padding:4px 0 4px 16px;margin:18px 0 0}
+@media(max-width:820px){.feat{grid-template-columns:1fr}}
+</style>
+<section class="band" id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <article class="feat" id="hand">
+      <div class="pics">
+        <video class="ph pic tall" src="images/robotic-hand-demo.mp4" autoplay muted loop playsinline aria-label="Demo video: the robotic hand mirroring my hand in real time"></video>
+        <img class="ph pic" src="images/hand-soldering.jpg" alt="Soldering the robotic hand electronics" loading="lazy" style="object-position:30% 45%">
+        <img class="ph pic" src="images/robotic-hand.jpg" alt="The finished 3D-printed robotic hand" loading="lazy" style="object-position:50% 40%">
+      </div>
+      <div>
+        <span class="tag">August 2026</span>
+        <h3 style="font-size:clamp(26px,3vw,34px);margin:12px 0 16px">Hand-tracking robotic hand</h3>
+        <p>This past August I built a five-degree-of-freedom robotic hand that copies my hand's movements through a webcam. I 3D printed the components, soldered all the electronics, and designed a tendon system connected to MG90S servos.</p>
+        <p>The hand tracking runs in Python, which streams position values over USB to an Arduino Uno that drives the servos. I iterated through three prototypes to validate each part of the design (electrical, software and mechanical).</p>
+        <p style="margin:18px 0 8px;font-weight:600">Skills</p>
+        <ul class="chips" style="margin-bottom:18px"><li>FDM 3D printing</li><li>Arduino Uno &amp; electronics/soldering</li></ul>
+        <p class="lesson"><b>What I learned:</b> the servos were glitching, and I traced it to voltage sag when the motors drew current together. A decoupling capacitor and staggered actuation fixed it and gave stable motion.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ PROJECT GRID ============ -->
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:20px}
+.card{display:flex;flex-direction:column;gap:10px;border:1px solid var(--line);border-radius:16px;padding:14px 14px 20px;background:var(--bg)}
+.card .ph{aspect-ratio:3/2}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.card .duo .ph{aspect-ratio:3/4}.card .duo.sq .ph{aspect-ratio:1}
+.card .meta{font-size:13px;color:var(--soft)}
+.card p{margin:0;font-size:15px;color:var(--soft)}
+.card ul{margin:0;padding-left:18px;font-size:15px;color:var(--soft)}
+.grid .card .full{display:none}.lbt .sum,.lbt .rm{display:none}.lbt .full{display:block}
+.card .sum,.card .cardtxt{margin:0;font-size:15px;color:var(--soft)}.card .rm{margin-top:auto;padding-top:6px;font-size:14px;font-weight:600;color:var(--blueInk)}
+.card.next{background:var(--zone);border:2px dashed var(--acc)}
+.small{margin-top:40px}
+.small h3{margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:0;list-style:none}
+.chips li{border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:15px}
+</style>
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="grid">
+      <article class="card" id="maglev">
+        <video class="ph pic" src="images/maglev.mp4" autoplay muted loop playsinline aria-label="Video of my maglev device levitating a magnet" style="object-fit:contain;background:#fff"></video>
+        <span class="meta">September 2026 · Personal project</span>
+        <h3>Maglev device</h3>
+        <p class="sum">Built a magnetic levitation device from raw stock and tuned its control loop until it held a small cairn floating in mid-air.</p>
+        <div class="full"><p>I made every part myself. The aluminum coil mount was turned on a lathe and the PCB heat sink cut on a vertical mill, both to the tolerances on the drawings. The sheet metal enclosure was cut on a waterjet and bent on a press brake, and I hand-soldered the through-hole control board.</p><p>The hardest part was stability. Calibration made the difference: I kept adjusting the gain and offset potentiometers until the control loop could hold the cairn steady, giving what looks like continuous, indefinite levitation.</p></div>
+        <span class="rm">Read more →</span>
+      </article>
+      <article class="card" id="deloitte">
+        <div class="duo sq"><img class="ph pic" src="images/deloitte-presenting.jpg" alt="Presenting our recommendation to Deloitte associates" loading="lazy" style="object-position:70% 50%"><img class="ph pic" src="images/deloitte-team.jpg" alt="Our team at the Deloitte case competition" loading="lazy"></div>
+        <span class="meta">May 2026 · Extracurricular team project</span>
+        <h3>Deloitte Engineering/Business Case Competition, finalist</h3>
+        <p class="sum">Finalist in a case competition, recommending a Canadian nation-building project to Deloitte.</p>
+        <div class="full">
+        <p>Researched Canadian nation-building projects, weighing engineering viability, environmental impact and economic outcomes, and analyzed financial feasibility (GDP growth, capital costs, tax impact) to pick the strongest option, then presented it to Deloitte associates and defended it through live Q&amp;A. We made it to the final round of the competition.</p>
+        </div>
+        <span class="rm">Read more →</span>
+      </article>
+      <article class="card" id="rwh">
+        <img class="ph pic" src="images/rwh-satisfaction.jpg" alt="Excel table scoring the rainwater harvesting design against eight weighted criteria, with 85.70% overall satisfaction" loading="lazy" style="object-fit:contain;background:#fff">
+        <span class="meta">April 2026 · Team project</span>
+        <h3>Rainwater harvesting Excel simulation</h3>
+        <p class="cardtxt">Worked with a team to model a rainwater harvesting system operating in a remote community in BC. Simulated off of multiple years of rainfall to maximize overall client satisfaction, balancing numerous parameters and tradeoffs.</p>
+        <div class="full">
+          <img class="ph pic" src="images/rwh-pressure-model.jpg" alt="Excel model of system pressure against flow rate for the household supply line" loading="lazy">
+          <img class="ph pic" src="images/rwh-pump-model.jpg" alt="Excel comparison of three pump options and their operating points" loading="lazy">
+        </div>
+        <span class="rm">Read more →</span>
+      </article>
+      <article class="card">
+        <img class="ph pic" src="images/apsc101-claw.jpg" alt="The APSC 101 sheet metal claw with an Arduino and ultrasonic sensor" loading="lazy" style="object-fit:contain;background:#fff">
+        <span class="meta">January 2026 · Team project, APSC 101</span>
+        <h3>Autonomous claw</h3>
+        <p class="sum">Led the design and manufacturing of a sonar-controlled Arduino claw.</p>
+        <div class="full">
+        <p>Led the design and manufacturing of a sonar-controlled Arduino claw, bringing together circuits, C++ and mechanical design to meet the project requirements.</p>
+        </div>
+        <span class="rm">Read more →</span>
+      </article>
+      <article class="card" id="sw3d">
+        <div class="duo"><img class="ph pic" src="images/cup-holder.jpg" alt="3D-printed cup holder mounted on a Ninebot scooter" loading="lazy"><video class="ph pic" src="images/chapstick-printing.mp4" autoplay muted loop playsinline aria-label="Printing a batch of ChapStick keychain holders"></video></div>
+        <span class="meta">December 2021 to present · Small business</span>
+        <h3>SW3D Prints</h3>
+        <p class="sum">My own 3D printing business, designing and selling products like a Ninebot scooter cup holder.</p>
+        <div class="full">
+        <p>My personal 3D printing business, designing products in Onshape and printing on my Bambu Lab A1, then handling pricing and delivery.</p>
+        <p style="color:var(--ink);font-weight:600">My favourite projects</p>
+        <ul>
+          <li><b>Ninebot scooter cup holder:</b> a sleeve that mounts on the scooter's existing bolts, with a cup holder that slides on. I iterated through three prototypes before it was ready to sell.</li>
+          <li><b>Keychain Chapstick holder:</b> keeps ChapStick on the one thing you always carry, your keys.</li>
+        </ul>
+        </div>
+        <span class="rm">Read more →</span>
+      </article>
+      <article class="card">
+        <img class="ph pic" src="images/vex-robot.jpg" alt="The VEX soccer-playing robot with its dual-lever arms" loading="lazy" style="object-position:50% 55%">
+        <span class="meta">December 2021 · Team robotics competition</span>
+        <h3>RC soccer-playing robot, 1st place</h3>
+        <p class="sum">Led the design of a soccer-playing VEX robot that won our school tournament.</p>
+        <div class="full">
+        <p>Led the design and build of a VEX robot that retrieves and kicks a ball, using a dual-lever mechanism that holds up under competition conditions. We won the school tournament.</p>
+        </div>
+        <span class="rm">Read more →</span>
+      </article>
+    </div>
+
+    <!-- HIDDEN FOR NOW: Propane-powered flamethrower card (images/flamethrower.jpg), Vancouver Model UN entry.
+         SMALLER BUILDS (hidden for now, add back later):
+         Assistive-technology toothpaste dispenser (APSC 100)
+         Compliant-mechanism spring, with its k-value calculated (physics lab)
+         Replacement car key case for my parents
+         Movie prop builds for my YouTube channel -->
+  </div>
+</section>
+
+<!-- ============ EXPERIENCE + SKILLS ============ -->
+<style>
+.exp{background:var(--zone)}
+#awards{background:var(--zone)}
+.tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:0 0 26px 24px}
+.tl li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--blueInk);border:2px solid var(--zone)}
+.tl .when{font-size:13px;color:var(--soft);white-space:nowrap}
+.tl h3{font-size:19px;margin:2px 0 6px}
+.tl .jr{margin:-2px 0 6px;font-style:italic;color:var(--ink)!important;font-size:16px!important}
+.jb{margin:4px 0 0;padding-left:18px;color:var(--soft);font-size:15px;list-style:disc}.tl .jb li{margin:3px 0;padding:0}.tl .jb li::before{content:none}
+.tl li.hasl{padding-right:190px}.tlogo{position:absolute;right:0;top:0;width:170px;height:84px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px}
+@media(max-width:600px){.tl li.hasl{padding-right:0}.tlogo{position:static;display:block;margin-bottom:8px}}.tl p{margin:0;font-size:15px;color:var(--soft)}
+.twocol{margin-top:clamp(48px,6vw,80px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,4vw,64px);align-items:start}
+.twocol .tl li.hasl{padding-right:132px}.twocol .tlogo{width:116px;height:58px;padding:6px}
+.tthumb{position:absolute;right:0;top:0;width:150px;height:auto;max-height:215px;object-fit:cover;border-radius:10px;cursor:zoom-in;transition:transform .2s}
+.twocol .tl li.hasl:has(.tthumb){padding-right:170px;min-height:240px}.tthumb:hover{transform:scale(1.04)}
+@media(max-width:960px){.twocol{grid-template-columns:1fr}}
+@media(max-width:600px){.tthumb{position:static;display:block;margin-bottom:8px;width:200px;max-height:none}.twocol .tl li.hasl:has(.tthumb){padding-right:0;min-height:0}}
+.educ{margin-top:0;display:flex;align-items:center;gap:clamp(16px,3vw,32px);background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,36px)}
+.eduico{flex:none;width:clamp(72px,9vw,104px);aspect-ratio:1;border-radius:18px;background:var(--zone);display:grid;place-items:center}
+.eduico img{width:62%;height:62%;object-fit:contain;background:#fff;border-radius:8px;padding:4px}
+.eyebrow{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--soft);text-transform:uppercase;letter-spacing:.14em}.eyebrow::before{content:"";width:22px;height:2px;background:var(--ink)}
+.educ h3{font-size:clamp(24px,3vw,34px);letter-spacing:-.03em;margin:8px 0 6px}
+.edusub{margin:0;font-weight:500;font-size:clamp(16px,1.6vw,18px)}.edusub a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px;text-decoration-thickness:2px}.edusub a:hover{text-decoration-color:var(--blueInk)}
+.edumeta{margin:10px 0 0;font-size:14px;color:var(--soft)}.edumeta span{color:var(--blueInk);font-weight:600}
+@media(max-width:560px){.educ{flex-direction:column;align-items:flex-start}}
+.skhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:clamp(40px,6vw,72px)}.skhead h2{margin:0}
+.skc{list-style:none;margin:20px 0 0;padding:4px 2px 10px;display:flex;gap:16px;overflow-x:auto;scrollbar-width:none}.skc::-webkit-scrollbar{display:none}
+.skc:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+.skt{flex:0 0 clamp(170px,19vw,220px);scroll-snap-align:start;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:16px 16px 20px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;transition:transform .2s,border-color .2s}
+.skt:hover{transform:translateY(-3px);border-color:var(--blueInk)}
+.ski{width:100%;height:96px;border-radius:14px;display:grid;place-items:center;margin-bottom:10px}.ski svg{width:54px;height:54px}
+.skt b{font-size:17px;font-weight:600}.skt small{font-size:12px;color:var(--soft);font-weight:600;text-transform:uppercase;letter-spacing:.12em;margin-top:4px}
+@media(max-width:820px){.cols{grid-template-columns:1fr}}
+</style>
+<section class="band exp" id="experience">
+  <div class="wrap">
+    <div class="educ">
+      <span class="eduico"><img src="images/logo-ubc.png" alt="UBC logo"></span>
+      <div>
+        <span class="eyebrow">Education</span>
+        <h3>B.A.Sc. Mechanical Engineering</h3>
+        <p class="edusub">Mechatronics specialization · <a href="https://www.ubc.ca" target="_blank" rel="noopener">University of British Columbia</a></p>
+        <p class="edumeta">GPA 91% · Mechanics I: 100% · Physics I: 95% · Physics II: 96%<br><span>Transcript available on request</span></p>
+      </div>
+    </div>
+
+    <div class="skhead"><h2>Technical skills</h2><div class="carbtns"><button type="button" id="skp" aria-label="Previous skills">‹</button><button type="button" id="skn" aria-label="Next skills">›</button></div></div>
+    <ul class="skc" id="skc" tabindex="0" aria-label="Technical skills">
+      <li class="skt"><span class="ski" style="background:#fdecec;color:#d33b3b"><img src="images/skill-solidworks.png" alt="SolidWorks logo" style="max-width:82%;max-height:34px;width:auto;height:auto"></span><b>SolidWorks</b><small>CAD</small></li>
+      <li class="skt"><span class="ski" style="background:#eaf5e3;color:#3c8a1f"><img src="images/skill-onshape.png" alt="Onshape logo" style="max-height:60px;width:auto;height:auto"></span><b>Onshape</b><small>CAD</small></li>
+      <li class="skt"><span class="ski" style="background:#e8efff;color:#2563eb"><img src="images/skill-cpp.png" alt="C++ logo" style="max-height:60px;width:auto;height:auto"></span><b>C / C++</b><small>Firmware</small></li>
+      <li class="skt"><span class="ski" style="background:#fdf0e6;color:#d4691a"><img src="images/skill-matlab.png" alt="MATLAB logo" style="max-height:64px;width:auto;height:auto"></span><b>MATLAB</b><small>Analysis</small></li>
+      <li class="skt"><span class="ski" style="background:#e7f5ea;color:#1d7a45"><img src="images/skill-excel.png" alt="Microsoft Excel logo" style="max-height:58px;width:auto;height:auto"></span><b>Excel</b><small>Data &amp; modelling</small></li>
+      <li class="skt"><span class="ski" style="background:#e3f4f3;color:#0f8a83"><img src="images/skill-arduino.png" alt="Arduino logo" style="max-width:62%;max-height:40px;width:auto;height:auto"></span><b>Arduino</b><small>Prototyping</small></li>
+      <li class="skt"><span class="ski" style="background:#e7f5ea;color:#1f9a46"><img src="images/skill-bambu.png" alt="Bambu Lab logo" style="max-height:60px;width:auto;height:auto"></span><b>3D printing</b><small>Fabrication</small></li>
+      <li class="skt"><span class="ski" style="background:#eeeff1;color:#2b2d31"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><g fill="currentColor" stroke="none" opacity=".45"><rect x="4.8" y="4.8" width="4.6" height="4.6"/><rect x="14.6" y="4.8" width="4.6" height="4.6"/><rect x="9.7" y="9.7" width="4.6" height="4.6"/><rect x="4.8" y="14.6" width="4.6" height="4.6"/><rect x="14.6" y="14.6" width="4.6" height="4.6"/></g><path d="M9.5 4v16M14.5 4v16M4 9.5h16M4 14.5h16"/></svg></span><b>Carbon fibre</b><small>Composites</small></li>
+      <li class="skt"><span class="ski" style="background:#eeeff1;color:#3a3d44"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 2h7v4.5h-7z"/><path d="M10 6.5h4V12h-4z"/><path d="M10 12h4v6.5L12 20.5 10 18.5z"/><path d="m10 14.6 4-1.4M10 17.2l4-1.4"/><path d="M4 22h16"/></svg></span><b>Lathe &amp; mill</b><small>Machining</small></li>
+      <li class="skt"><span class="ski" style="background:#fdf0e6;color:#d4691a"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg></span><b>Soldering</b><small>Electronics</small></li>
+      <li class="skt"><span class="ski" style="background:#efeafb;color:#6a4bc7"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2H3z"/><path d="M16 9.2h2.5v1.6H16M18.5 10H22"/><path d="M7.5 13 6 19h4.2l1.3-6"/><path d="M4.8 19h6.6v2.5H4.8z"/><path d="M6 7V5.5"/></svg></span><b>Hand &amp; power tools</b><small>Fabrication</small></li>
+      <li class="skt"><span class="ski" style="background:#fdecec;color:#d33b3b"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="M12 8v5M12 16h.01"/></svg></span><b>WHMIS</b><small>Safety certification</small></li>
+      <li class="skt"><span class="ski" style="background:#e8efff;color:#2563eb"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16.5v-3.2l1.9-4.6A2 2 0 0 1 6.8 7.5h8.5a2 2 0 0 1 1.6.8l2.8 3.7 1.3.5v4"/><path d="M3 16.5h1.9M9.1 16.5h5.8M19.1 16.5H21"/><circle cx="7" cy="16.7" r="2"/><circle cx="17" cy="16.7" r="2"/><path d="M6 12h13"/><path d="M11 8v4"/></svg></span><b>BC Class 5 licence</b><small>Certification</small></li>
+    </ul>
+    <div class="twocol">
+      <div>
+        <h2>Work experience</h2>
+    <ol class="tl">
+      <li class="hasl"><img class="tlogo" src="images/logo-student-works.png" alt="Student Works Painting logo" loading="lazy"><span class="when">May 2025 to August 2026</span><h3>Student Works Painting</h3><p class="jr">Painter &amp; pressure washer</p><ul class="jb"><li>Prepped and painted homes with brushes, rollers and spray guns</li><li>Pressure washed homes to prepare them to be painted</li><li>Trained to work from ladders and rooftops, and worked both summers incident-free</li><li>Marketed door to door to bring in new leads</li></ul></li>
+      <li class="hasl"><img class="tlogo" src="images/logo-martini.png" alt="Martini development and construction logo" loading="lazy"><span class="when">June 2021 to August 2024</span><h3>Martini Construction</h3><p class="jr">Construction labourer</p><ul class="jb"><li>Learned to drywall, steel frame and jackhammer, contributing to successful commercial and industrial projects</li><li>Prepped and cleaned sites, performed demolition and procured materials</li><li>Operated a skid steer and did landscaping and snow removal to keep sites running</li></ul></li>
+      <li class="hasl"><img class="tlogo" src="images/logo-volleyball-bc.png" alt="Volleyball BC logo" loading="lazy"><span class="when">2022 to 2024</span><h3>Volleyball BC</h3><p class="jr">Youth volleyball referee</p><p>Certified Volleyball BC referee. Officiated youth games and managed player conduct, resolving conflicts on the court.</p></li>
+      <li class="hasl"><img class="tlogo" src="images/logo-glow.png" alt="Glow Garden Centre logo" loading="lazy"><span class="when">March 2021 to January 2024</span><h3>Glow Gardens</h3><p class="jr">Traffic coordinator &amp; nursery worker</p><ul class="jb"><li>Directed vehicle traffic flow and designed efficient parking layouts on site</li><li>Assisted customers with plant selection, processed contactless deliveries for COVID-19 safety, organized and transported greenhouse inventory, and maintained outdoor garden displays and transactions</li></ul></li>
+      <li class="hasl"><img class="tlogo" src="images/logo-canada-soccer.png" alt="Canada Soccer logo" loading="lazy"><span class="when">2019 to 2022</span><h3>BC Soccer &amp; Canada Soccer</h3><p class="jr">Youth soccer referee</p><p>Certified BC Soccer referee. Officiated youth games and managed player conduct, resolving conflicts on the field.</p></li>
+      <li><span class="when">July 2019 to August 2020</span><h3>Labourer, local blueberry farm</h3><p>Picked berries, did landscaping, and sorted and handled customer pickups.</p></li>
+    </ol>
+      </div>
+      <div id="volunteering">
+        <h2>Volunteering &amp; service</h2>
+        <ol class="tl">
+        <li><span class="when">September 2018 to present</span><h3>Inclusive support worker, Southridge Fellowship</h3><p>Eight years of one-on-one support for a child with Down syndrome and autism, after completing three levels of training to support youth with diverse needs. I also help with community events by supporting my buddy so he is able to attend.</p></li>
+        <li class="hasl"><img class="tlogo" src="images/logo-lcs.png" alt="Langley Christian School logo" loading="lazy"><span class="when">September 2024 to June 2025</span><h3>Student Council President, Langley Christian High School</h3><p>Council member in 2023/24, then president. Led meetings, budgeting and fundraising, and organized events like spirit weeks, fundraisers and assemblies that built belonging at school.</p></li>
+        <li class="hasl"><img class="pic tthumb" src="images/camp-lcs.jpg" alt="Leading a group of campers at Camp LCS" loading="lazy" tabindex="0" role="button" title="Click to enlarge"><span class="when">Summers 2022, 2024 &amp; 2025</span><h3>Senior Camp Leader, Camp LCS</h3><p>Supervised and led camp staff and campers from Kindergarten to Grade 5, ran games, sports, crafts and learning activities, resolved conflicts to keep camp positive and inclusive, and communicated with parents and staff.</p></li>
+        <li class="hasl"><img class="pic tthumb" src="images/service-trip.jpg" alt="With one of the students we worked with on my service trip to the Bronx" loading="lazy" tabindex="0" role="button" title="Click to enlarge"><span class="when">Fall 2024</span><h3>Service learning trip, New York</h3><p>Volunteered at PS-29 Melrose School and with St. Ann's after-school program in the Bronx. Led volleyball camps during PE for students without access to sports camps, and helped students with mathematics and literary arts.</p></li>
+        <li class="hasl"><img class="pic tthumb" src="images/service-mexico.jpg" alt="Painting a wall on my missions trip to Mexico" loading="lazy" tabindex="0" role="button" title="Click to enlarge"><span class="when">Spring 2023</span><h3>Service trip, Vicente Guerrero, Baja, Mexico</h3><p>Painted a church, did cleanup and maintenance on community facilities, helped build a small house for a security guard, and organized community events.</p></li>
+        <li class="hasl"><img class="tlogo" src="images/logo-bbbs.png" alt="Big Brothers Big Sisters of Langley logo" loading="lazy"><span class="when">September 2023 to June 2024</span><h3>Mentor, Big Brothers Big Sisters</h3><p>Mentored a Grade 5 student weekly, working with program coordinators to build confidence, foster belonging and model healthy relationships.</p></li>
+      </ol>
+      </div>
+    </div>
+
+
+  </div>
+</section>
+
+
+
+<!-- ============ AWARDS ============ -->
+<style>
+.awpics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:1000px;margin-bottom:28px}.awpics figure{margin:0}.awpics .ph{aspect-ratio:4/5}.awpics figcaption{font-size:14px;color:var(--soft);margin-top:8px}
+.awsub{font-size:21px;margin:36px 0 4px}
+.moreaw{margin-top:18px}.moreaw summary{list-style:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:600;cursor:pointer;color:var(--blueInk)}
+.moreaw summary::-webkit-details-marker{display:none}.moreaw summary::after{content:"▾";transition:transform .2s}.moreaw[open] summary::after{transform:rotate(180deg)}
+.moreaw .cl,.moreaw[open] .op{display:none}.moreaw[open] .cl{display:inline}.moreaw > .aw{margin-top:8px}
+.aw{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 32px;list-style:none;margin:0;padding:0}
+.aw li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.aw b{display:block;font-weight:600}.aw span{font-size:14px;color:var(--soft)}
+.aw .yr{font:600 15px -apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,"Segoe UI",sans-serif;color:var(--blueInk);white-space:nowrap}
+</style>
+<section class="band" id="awards">
+  <div class="wrap">
+    <h2>Awards</h2>
+    <div class="awpics">
+      <figure><img class="ph pic" src="images/award-governor-general.jpg" alt="Receiving the Governor General's Academic Medal at graduation" loading="lazy" style="object-position:50% 40%"><figcaption>Governor General's Academic Medal &amp; Jeanne Richter Memorial Award</figcaption></figure>
+      <figure><img class="ph pic" src="images/award-langley.jpg" alt="Receiving an award plaque from the Township of Langley" loading="lazy" style="object-position:50% 40%"><figcaption>Pete Swensson Merit Award, Township of Langley</figcaption></figure>
+      <figure><img class="ph pic" src="images/award-rotary.jpg" alt="Langley Advance Times headline: Rotary honours newest batch of outstanding Langley youth, with my photo" loading="lazy" style="object-fit:contain;background:#fff"><figcaption>Rotary SASSY Award, cultural and diversity leadership · <a href="https://langleyadvancetimes.com/2025/05/10/rotary-honours-newest-batch-of-outstanding-langley-youth/" target="_blank" rel="noopener">Article</a></figcaption></figure>
+    </div>
+    <ul class="aw">
+      <li><div><b>UBC Presidential Scholars Major Entrance Scholarship</b><span>UBC's most prestigious entrance award</span></div><span class="yr">2025</span></li>
+      <li><div><b>UBC Trek Excellence Scholarship</b><span>UBC, top 5% of year</span></div><span class="yr">2026</span></li>
+      <li><div><b>UBC Gladys C. Crawford First Nations Scholarship</b><span>UBC</span></div><span class="yr">2025</span></li>
+      <li><div><b>Indigenous Scholarship Award</b><span>BC Hydro</span></div><span class="yr">2025</span></li>
+      <li><div><b>Valedictorian</b><span>Langley Christian High School, class of 2025</span></div><span class="yr">2025</span></li>
+      <li><div><b>Governor General's Medal</b><span>Langley Christian High School</span></div><span class="yr">2025</span></li>
+      <li><div><b>Service Above Self Student Youth Award</b><span>Rotary Club, cultural and diversity leadership · <a href="https://langleyadvancetimes.com/2025/05/10/rotary-honours-newest-batch-of-outstanding-langley-youth/" target="_blank" rel="noopener">Read the article</a></span></div><span class="yr">2025</span></li>
+      <li><div><b>Pete Swensson Merit Award</b><span>Township of Langley. Honours students who excel in athletics, academics, leadership and community service</span></div><span class="yr">2025</span></li>
+    </ul>
+    <details class="moreaw">
+      <summary><span class="op">Show all awards</span><span class="cl">Show fewer awards</span></summary>
+      <ul class="aw">
+      <li><div><b>AP Scholar Award</b><span>College Board, scored 5 on all three AP exams (Physics 1, Biology, English Literature)</span></div><span class="yr">2025</span></li>
+      <li><div><b>Jeanne Richter Memorial Award</b><span>Highest academic standing in Grade 12 at LCS</span></div><span class="yr">2025</span></li>
+      <li><div><b>Wes Geransky Memorial Award</b><span>Grade 12 student showing outstanding academics, leadership, community involvement and character</span></div><span class="yr">2025</span></li>
+      <li><div><b>BC Achievement Scholarship</b><span>Province of British Columbia</span></div></li>
+      </ul>
+      <h3 class="awsub">Athletics</h3>
+    <ul class="aw">
+      <li><div><b>BC Senior Boys AA Volleyball Provincial Champion</b><span>Langley Christian Lightning</span></div></li>
+      <li><div><b>Grade 12 Lightning Athlete Award</b><span>Langley Christian High School. Recognizes athletes who lead with character, commitment and purpose throughout their time in Lightning Athletics</span></div><span class="yr">2025</span></li>
+      <li><div><b>Grade 11 Impact Athlete Award</b><span>Langley Christian High School</span></div><span class="yr">2024</span></li>
+      <li><div><b>Orca Classic MVP</b><span>Grade 10</span></div><span class="yr">2024</span></li>
+      <li><div><b>BC Junior Boys Provincial All-Star</b><span>Volleyball</span></div><span class="yr">2022</span></li>
+      <li><div><b>Grade 10 Most Outstanding Athlete</b><span>Langley Christian High School</span></div><span class="yr">2022</span></li>
+      <li><div><b>Christian School Junior Athlete of the Year</b><span>Top Grade 10 athlete across BC Christian schools</span></div></li>
+    </ul>
+    </details>
+  </div>
+</section>
+
+<!-- ============ ABOUT ME ============ -->
+<style>
+.beyond{background:var(--grey);color:#fff}
+.beyond h2{color:#fff;margin-bottom:12px}.aboutlead{color:#e4e6ea;font-size:18px;max-width:62ch;margin:0 0 28px}
+.trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:22px}
+.trio .ph{aspect-ratio:4/3;margin-bottom:14px;background:repeating-linear-gradient(135deg,rgba(255,255,255,.08) 0 14px,transparent 14px 28px);border-color:rgba(255,255,255,.45);color:#d4d7dc}
+.trio p{margin:8px 0 0;color:#d9dce0;font-size:15px}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:32px}.gal .ph{aspect-ratio:1}
+@media(max-width:700px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band beyond" id="beyond">
+  <div class="wrap">
+    <h2>About me</h2>
+    <p class="aboutlead">Outside of engineering, work and volunteering, I’m an athlete and a leader, and I love to explore the outdoors of BC.</p>
+    <div class="trio">
+      <div><img class="ph pic" src="images/volleyball.jpg" alt="Provincial championship volleyball team" loading="lazy" style="object-position:50% 40%"><h3>Sports</h3><p>I’ve won a BC AA Volleyball Provincial Championship, medalled at many other provincial championships, and won or medalled at regional (Eastern Valley) championships across multiple sports: soccer, basketball, track and field, and ultimate frisbee. I’ve captained many of the teams I’ve played on.</p></div>
+      <div><img class="ph pic" src="images/skiing.jpg" alt="Skiing in the BC mountains" loading="lazy" style="object-position:30% 50%"><h3>Outdoors</h3><p>I love to hike and camp across BC, surf in Tofino and ski the beautiful local mountains. I also love fishing with my friends, working out, running and just enjoying this beautiful province.</p></div>
+    </div>
+    <div class="gal">
+      <video class="ph pic" src="images/volleyball-clip.mp4" autoplay muted loop playsinline aria-label="Clip of me playing volleyball for Langley Christian"></video>
+      <img class="ph pic" src="images/basketball.jpg" alt="Senior night with the Lightning basketball team" loading="lazy" style="object-position:40% 30%">
+      <img class="ph pic" src="images/surfing.jpg" alt="Surfing in Tofino" loading="lazy" style="object-position:70% 50%">
+      <img class="ph pic" src="images/hiking.jpg" alt="Hiking an alpine trail" loading="lazy">
+      <img class="ph pic" src="images/garibaldi.jpg" alt="Garibaldi Lake" loading="lazy">
+      <img class="ph pic" src="images/fishing.jpg" alt="Holding a fish I caught" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT / FOOTER ============ -->
+<style>
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
+.contact p{color:var(--soft);max-width:55ch;margin:0}
+.clist{display:grid;gap:10px;list-style:none;margin:0;padding:0}
+.clist a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;padding:0 18px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);font-weight:600}
+.clist a:hover{border-color:var(--blueInk)}.clist span{color:var(--soft);font-weight:400;font-size:14px;overflow-wrap:anywhere;text-align:right}
+footer{border-top:1px solid var(--line);padding:22px max(5vw,16px);font-size:14px;color:var(--soft);text-align:center}
+@media(max-width:820px){.contact .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Let’s work together</h2>
+      <p>I'm looking for a 4, 8 or 12-month co-op starting May 2027, especially in biomedical devices, robotics or energy. I'd love to hear from you.</p>
+    </div>
+    <ul class="clist">
+      <li><a href="mailto:samwoelders@gmail.com">Email <span>samwoelders@gmail.com</span></a></li>
+      <li><a href="https://www.linkedin.com/in/sam-woelders-4a0988212/" target="_blank" rel="noopener">LinkedIn <span>sam-woelders</span></a></li>
+      <li><a href="files/Sam_Woelders_Resume.pdf" target="_blank" rel="noopener">Resume <span>PDF</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ PROJECT VIEWER (click a project to expand) ============ -->
+<style>
+.grid .card,#projects .feat{cursor:pointer;position:relative;transition:border-color .2s,box-shadow .2s}
+.grid .card:hover,.grid .card:focus-visible{border-color:var(--blueInk);box-shadow:0 6px 24px rgba(0,0,0,.08)}
+.grid .card:focus-visible,#projects .feat:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.xp{position:absolute;top:22px;right:22px;z-index:2;background:rgba(17,18,20,.75);color:#fff;font-size:13px;font-weight:600;padding:5px 10px;border-radius:99px;opacity:0;transition:opacity .2s;pointer-events:none}
+.grid .card:hover .xp,.grid .card:focus-visible .xp,#projects .feat:hover .xp,#projects .feat:focus-visible .xp{opacity:1}
+@media(hover:none){.xp{opacity:1}}
+#lb{position:fixed;inset:0;z-index:50;background:rgba(10,11,13,.86);display:grid;place-items:center;padding:max(3vw,12px)}
+#lb[hidden]{display:none}
+.lbbox{--pad:clamp(16px,2.5vw,28px);--h:calc(100vh - 2*max(3vw,12px) - 2*var(--pad) - 64px);position:relative;width:min(1240px,100%);max-height:calc(100vh - 2*max(3vw,12px));display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(16px,2.5vw,32px);background:var(--bg);color:var(--ink);border-radius:18px;padding:var(--pad);overflow:hidden}
+.lbx{position:absolute;top:12px;right:12px;z-index:3;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
+.lbmw{min-width:0;display:flex;flex-direction:column}
+.lbm{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;gap:12px;border-radius:12px;scrollbar-width:none}
+.lbm::-webkit-scrollbar{display:none}
+.lbm .sl{flex:0 0 100%;min-width:0;scroll-snap-align:center;display:flex;align-items:center;justify-content:center;background:var(--zone);border-radius:12px;height:var(--h)}
+.lbm img,.lbm video{max-width:100%;max-height:var(--h);width:auto;height:auto;object-fit:contain;border-radius:8px;display:block}
+.lbnav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:12px}
+.lbnav[hidden]{display:none}
+.lbnav button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px/1 inherit;cursor:pointer}
+.lbnav button:disabled{opacity:.35;cursor:default}
+.lbnav span{font-size:14px;color:var(--soft);min-width:4em;text-align:center}
+.lbt{min-width:0;overflow-y:auto;max-height:calc(100vh - 2*max(3vw,12px) - 2*var(--pad));padding:44px 4px 0 0}
+.lbt h3{font-size:clamp(22px,2.4vw,28px);margin:6px 0 10px}.lbt p,.lbt ul{color:var(--soft);font-size:15px}
+.lbt .specs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.lbbox.solo{grid-template-columns:minmax(0,640px);justify-content:center}
+@media(max-width:820px){.lbbox{grid-template-columns:minmax(0,1fr);overflow-y:auto;--h:min(52vh,520px)}.lbt{max-height:none;overflow:visible;padding-top:0}.lbmw{padding-top:44px}}
+</style>
+<div id="lb" hidden role="dialog" aria-modal="true" aria-label="Project photos">
+  <div class="lbbox">
+    <button class="lbx" id="lbx" aria-label="Close">×</button>
+    <div class="lbmw" id="lbmw">
+      <div class="lbm" id="lbm"></div>
+      <div class="lbnav" id="lbnav"><button id="lbp" aria-label="Previous photo">‹ Prev</button><span id="lbc"></span><button id="lbn" aria-label="Next photo">Next ›</button></div>
+    </div>
+    <div class="lbt" id="lbt"></div>
+  </div>
+</div>
+<footer>© <span id="yr">2026</span> Sam Woelders · Langley &amp; Vancouver, BC</footer>
+
+<script>
+{ const y=document.getElementById('yr'); if(y) y.textContent=new Date().getFullYear(); }
+</script>
+
+<script>
+{
+  const lb=document.getElementById('lb'),m=document.getElementById('lbm'),t=document.getElementById('lbt'),
+        nav=document.getElementById('lbnav'),c=document.getElementById('lbc'),pv=document.getElementById('lbp'),nx=document.getElementById('lbn');
+  let idx=0,count=0,last=null;
+  const go=i=>{if(!count)return;idx=Math.max(0,Math.min(count-1,i));m.children[idx].scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});upd();};
+  const upd=()=>{c.textContent=(idx+1)+' / '+count;pv.disabled=idx===0;nx.disabled=idx===count-1;};
+  const open=card=>{
+    last=card;m.innerHTML='';
+    card.querySelectorAll('img.pic,video.pic').forEach(el=>{
+      const sl=document.createElement('div');sl.className='sl';
+      const k=el.cloneNode(true);k.className='';k.removeAttribute('style');k.removeAttribute('loading');
+      if(k.tagName==='VIDEO'){k.controls=true;k.muted=true;k.play&&k.play().catch(()=>{});}
+      sl.appendChild(k);m.appendChild(sl);
+    });
+    count=m.children.length;idx=0;
+    document.getElementById('lbmw').hidden=!count;nav.hidden=count<2;lb.querySelector('.lbbox').classList.toggle('solo',!count);
+    const cl=card.cloneNode(true);
+    cl.querySelectorAll('img,video,.pics,.duo,.ph,.xp').forEach(e=>e.remove());
+    cl.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));
+    t.innerHTML='';[...cl.childNodes].forEach(n=>t.appendChild(n));
+    lb.hidden=false;document.body.style.overflow='hidden';
+    m.scrollLeft=0;if(count)upd();
+    document.getElementById('lbx').focus();
+  };
+  const close=()=>{lb.hidden=true;document.body.style.overflow='';m.innerHTML='';if(last)last.focus();};
+  document.querySelectorAll('#projects .feat,.grid .card').forEach(card=>{
+    card.tabIndex=0;card.setAttribute('role','button');
+    const lab=card.querySelector('h3');card.setAttribute('aria-label','Expand project: '+(lab?lab.textContent:''));
+    const b=document.createElement('span');b.className='xp';b.textContent='Click to expand';card.appendChild(b);
+    card.addEventListener('click',e=>{if(e.target.closest('a'))return;open(card);});
+    card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(card);}});
+  });
+  document.querySelectorAll('.tthumb').forEach(t=>{
+    const li=t.closest('li');
+    t.addEventListener('click',e=>{e.stopPropagation();open(li);});
+    t.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(li);}});
+  });
+  document.getElementById('lbx').addEventListener('click',close);
+  lb.addEventListener('click',e=>{if(e.target===lb)close();});
+  pv.addEventListener('click',()=>go(idx-1));nx.addEventListener('click',()=>go(idx+1));
+  let st;m.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{const w=m.clientWidth+12;idx=Math.round(m.scrollLeft/w);upd();},80);});
+  document.addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')close();else if(e.key==='ArrowLeft')go(idx-1);else if(e.key==='ArrowRight')go(idx+1);});
+}
+</script>
+
+<script>
+{
+  const c=document.getElementById('car'),p=document.getElementById('carp'),n=document.getElementById('carn');
+  if(c){
+    const step=()=>{const f=c.querySelector('.cs');return f?f.getBoundingClientRect().width+14:c.clientWidth;};
+    const upd=()=>{p.disabled=c.scrollLeft<=2;n.disabled=c.scrollLeft+c.clientWidth>=c.scrollWidth-2;};
+    p.addEventListener('click',()=>c.scrollBy({left:-step(),behavior:'smooth'}));
+    n.addEventListener('click',()=>c.scrollBy({left:step(),behavior:'smooth'}));
+    c.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();c.scrollBy({left:step()});}else if(e.key==='ArrowLeft'){e.preventDefault();c.scrollBy({left:-step()});}});
+    c.addEventListener('scroll',()=>{clearTimeout(c._t);c._t=setTimeout(upd,60);});
+    const ro=new ResizeObserver(upd);ro.observe(c);upd();
+  }
+}
+</script>
+
+<script>
+{
+  const c=document.getElementById('skc'),p=document.getElementById('skp'),n=document.getElementById('skn');
+  if(c){
+    const orig=[...c.children];
+    orig.forEach(li=>{const k=li.cloneNode(true);k.setAttribute('aria-hidden','true');c.appendChild(k);});
+    const half=()=>c.scrollWidth/2;
+    const still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let paused=false,last=0,pos=0;
+    const step=()=>{const t=c.querySelector('.skt');return t?(t.getBoundingClientRect().width+16)*2:300;};
+    const wrap=()=>{if(c.scrollLeft>=half())c.scrollLeft-=half();else if(c.scrollLeft<=0)c.scrollLeft+=half();pos=c.scrollLeft;};
+    const frame=t=>{const dt=last?Math.min(t-last,50):16;last=t;
+      if(!paused&&!document.hidden){pos+=dt*0.035;c.scrollLeft=pos;if(c.scrollLeft>=half()){pos-=half();c.scrollLeft=pos;}}
+      requestAnimationFrame(frame);};
+    if(!still)requestAnimationFrame(frame);
+    const hold=ms=>{paused=true;clearTimeout(c._h);if(ms)c._h=setTimeout(()=>{pos=c.scrollLeft;paused=false;},ms);};
+    c.addEventListener('mouseenter',()=>hold(0));c.addEventListener('mouseleave',()=>{pos=c.scrollLeft;paused=false;});
+    c.addEventListener('focusin',()=>hold(0));c.addEventListener('focusout',()=>{pos=c.scrollLeft;paused=false;});
+    c.addEventListener('touchstart',()=>hold(0),{passive:true});c.addEventListener('touchend',()=>hold(3000),{passive:true});
+    c.addEventListener('scroll',()=>{if(paused)wrap();},{passive:true});
+    p.addEventListener('click',()=>{hold(4000);if(c.scrollLeft<step())c.scrollLeft+=half();c.scrollBy({left:-step(),behavior:'smooth'});});
+    n.addEventListener('click',()=>{hold(4000);c.scrollBy({left:step(),behavior:'smooth'});});
+    c.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();c.scrollBy({left:step()/2});}else if(e.key==='ArrowLeft'){e.preventDefault();c.scrollBy({left:-step()/2});}});
+  }
+}
+</script>
+</body>
+</html>
